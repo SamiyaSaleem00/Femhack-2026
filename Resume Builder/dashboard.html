@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Resume Builder</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script defer src="js/dashboard.js"></script>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="#">Resume Builder</a>
+    <div class="ms-auto">
+      <button class="btn btn-light" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h3>Your Resumes</h3>
+    <a href="resume-form.html" class="btn btn-success">Add New Resume</a>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search by title or skill" onkeyup="searchResumes()">
+    </div>
+    <div class="col-md-6">
+      <select id="templateFilter" class="form-select" onchange="filterResumes()">
+        <option value="">All Templates</option>
+        <option value="template1">Template 1</option>
+        <option value="template2">Template 2</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row" id="resumeContainer">
+    <!-- Resumes will be displayed here dynamically -->
+  </div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+<div class="row" id="resumeContainer">
+  <!-- Resumes will be displayed here dynamically -->
+</div>
+
+<script>
+// Example of dynamic card rendering with badges and icons (js/dashboard.js)
+function fetchResumes(uid) {
+  db.collection("resumes")
+    .where("userId", "==", uid)
+    .orderBy("createdAt", "desc")
+    .onSnapshot((snapshot) => {
+      resumeContainer.innerHTML = "";
+      snapshot.forEach((doc) => {
+        const r = doc.data();
+        const id = doc.id;
+
+        const skillsBadges = r.skills.map(skill => `<span class="badge bg-primary me-1">${skill}</span>`).join("");
+
+        resumeContainer.innerHTML += `
+        <div class="col-md-4 mb-3">
+          <div class="card shadow h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="fas fa-file-alt me-2"></i>${r.title}</h5>
+              <p><i class="fas fa-paint-brush me-1"></i>Template: ${r.template}</p>
+              <p>${skillsBadges}</p>
+              <div class="d-flex justify-content-between mt-3">
+                <button class="btn btn-sm btn-primary" onclick="previewResume('${id}')">
+                  <i class="fas fa-eye me-1"></i>Preview
+                </button>
+                <button class="btn btn-sm btn-warning" onclick="editResume('${id}')">
+                  <i class="fas fa-edit me-1"></i>Edit
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="deleteResume('${id}')">
+                  <i class="fas fa-trash me-1"></i>Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      });
+    });
+}
+</script>
+
+</body>
+</html>

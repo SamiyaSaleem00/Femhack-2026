@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <span class="navbar-brand">Resume Builder</span>
+    <a href="./dashboard.html" class="btn btn-light btn-sm">Back</a>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+  <form id="resumeForm" class="resume-form">
+
+    <!-- SECTION: BASIC INFO -->
+    <div class="form-section">
+      <h5>Personal Information</h5>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <input class="form-control" id="name" placeholder="Full Name" required>
+        </div><br>
+        <div class="col-md-6 mb-3">
+          <input class="form-control" id="email" placeholder="Email">
+        </div><br>
+        <div class="col-md-6 mb-3">
+          <input class="form-control" id="phone" placeholder="Phone">
+        </div><br>
+        <div class="col-md-12">
+          <textarea class="form-control" id="summary" rows="3"
+            placeholder="Profile summary (2–3 lines)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="form-section">
+      <div class="d-flex justify-content-between">
+        <h5>Education</h5>
+        <input type="text" id="educationInput" class="form-control form-control-sm w-50"
+          placeholder="Type degree/institution">
+        <!-- <button type="button" class="btn btn-sm btn-outline-primary"
+          onclick="addEducation()">+ Add</button> -->
+      </div>
+      <div id="educationContainer"></div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="form-section">
+      <div class="d-flex justify-content-between">
+        <h5>Work Experience</h5>
+        <!-- <button type="button" class="btn btn-sm btn-outline-primary"
+          onclick="addExperience()">+ Add</button> -->
+        <input type="text" id="experienceInput" class="form-control form-control-sm w-50"
+          placeholder="Type job title/company">
+      </div>
+      <div id="experienceContainer"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="form-section">
+      <div class="d-flex justify-content-between">
+        <h5>Projects / Certifications</h5>
+        <!-- <button type="button" class="btn btn-sm btn-outline-primary"
+          onclick="addProject()">+ Add</button> -->
+        <input type="text" id="projectInput" class="form-control form-control-sm w-50"
+          placeholder="Type project/certification name">
+      </div>
+      <div id="projectsContainer"></div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="form-section">
+      <h5>Skills</h5>
+      <input class="form-control mb-2" id="skillInput"
+        placeholder="Type skills">
+      <div id="skillsContainer"></div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="form-section">
+      <h5>Languages</h5>
+      <input class="form-control mb-2" id="languageInput"
+        placeholder="Type language">
+      <div id="languagesContainer"></div>
+    </div>
+
+    <!-- TEMPLATE -->
+    <div class="form-section">
+      <h5>Template</h5>
+      <select class="form-select" id="template">
+        <option value="template1">Professional</option>
+        <option value="template2">Modern</option>
+      </select>
+    </div>
+
+    <button class="btn btn-success w-100 py-2 mt-3" type="submit">
+      Save Resume
+    </button>
+
+  </form>
+
+</div>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/resume.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-light">
+
+<div class="container my-4">
+
+  <!-- Top actions -->
+  <div class="d-flex justify-content-between mb-3">
+    <a href="./dashboard.html" class="btn btn-outline-secondary btn-sm">← Back</a>
+    <button class="btn btn-primary btn-sm" onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+  <!-- Resume -->
+  <div id="resumePreview" class="resume-paper mx-auto p-4">
+    <!-- Content injected by JS -->
+  </div>
+
+</div>
+
+<script type="module" src="./js/firebase.js"></script>
+<script type="module" src="./js/pdf.js"></script>
+
+
+</body>
+</html>
